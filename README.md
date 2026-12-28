@@ -4,13 +4,13 @@
 I lead the Professional Services team at MSPbots. My [background in graphic design](https://toshiyavg.github.io/#about) shapes how I present data in dashboards and reports. This portfolio features seven case studies in business intelligence, AI automation and team leadership.
 
 ## Explore the work
-- [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#onboarding) — explore a simulated onboarding workflow with technician approvals.
-- **AI Widget Builder** — compare projected batch times at the pilot target.
-- **Service agreement profitability** — test how delivery costs affect gross margin.
-- **Project scoping** — explore the questions behind three reporting requests.
-- **Capacity planning** — model 30 days of demand with sample staffing assumptions.
-- **HaloPSA ticket workflows** — choose a project status to see a possible next step.
-- **BrightGauge migration** — try a sample verification checklist.
+- [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#demo/onboarding) — review a follow-up, check proposed access and approve a simulated account setup.
+- [AI Widget Builder](https://toshiyavg.github.io/#demo/widget) — chart eight weeks of sample data and model batch times at the pilot target.
+- [Service agreement profitability](https://toshiyavg.github.io/#demo/margin) — adjust pricing, labor and software costs to reach a target margin.
+- [Project scoping](https://toshiyavg.github.io/#demo/scope) — define reporting rules and download a sample brief with acceptance criteria.
+- [Capacity planning](https://toshiyavg.github.io/#demo/capacity) — model a month of demand and see how many projects fit.
+- [HaloPSA ticket workflows](https://toshiyavg.github.io/#demo/tickets) — triage five sample projects and compare your decisions with the suggested actions.
+- [BrightGauge migration](https://toshiyavg.github.io/#demo/migration) — find the settings that reconcile two dashboards week by week.
 
 The seven on-site examples run locally in the browser. They use illustrative data and do not connect to client systems, proprietary product code or live AI services.
 
