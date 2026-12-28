@@ -46,19 +46,20 @@ const one=selector=>document.querySelector(selector);
 const cards=one('#cards'), modal=one('dialog'), detail=one('#detail');
 function render(filter){
   cards.replaceChildren();
-  const showArtifact = filter === 'All' || filter === 'AI';
-  one('#onboarding').hidden = !showArtifact;
+  const featured=filter==='All'||filter==='AI'?2:0;
+  one('.featuredProjects').hidden=!featured;
   const visible=projects.filter(p=>filter==='All'||p.category===filter);
   for(const p of visible){
     const button=document.createElement('button');
     button.className='card';
+    button.dataset.project=p.id;
     button.setAttribute('aria-haspopup','dialog');
     button.innerHTML='<img width="560" height="292" alt="" src="assets/'+p.id+'.svg"><small>'+p.label+'</small><strong>'+p.title+'<span aria-hidden="true">↗</span></strong><span class="summary">'+p.summary+'</span>';
     button.insertAdjacentHTML('beforeend','<span class="tryLink">'+demos[p.id].cta+' <span aria-hidden="true">→</span></span>');
     button.onclick=()=>openProject(p);
     cards.append(button);
   }
-  one('#count').textContent=visible.length + Number(showArtifact) + (visible.length === 1 && !showArtifact ? ' project shown' : ' projects shown');
+  one('#count').textContent=visible.length + featured + (visible.length === 1 && !featured ? ' project shown' : ' projects shown');
 }
 one('#close').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{
@@ -78,12 +79,20 @@ const onboarding={
   takeaway:'The team tested the full workflow in a dry run with simulated Microsoft 365 account changes. This example illustrates the decision points without connecting to any client system.',
 };
 
+const delivery={
+  id:'delivery', label:'AI & automation · Claude', title:'Professional Services Delivery Kit',
+  problem:'A client asks for a report on overdue tickets. The chart looks right, but does clicking a bar bring up the same tickets the chart counted?',
+  section:'How the kit works',
+  work:'I mapped out six stages for a reporting request. Claude reads the ticket, drafts a plan, helps build the report in MSPbots, checks the results, captures five views and prepares the closing note. An analyst can also use just one stage, like investigating a number that looks wrong.',
+  takeaway:'The analyst reviews proposed changes before they go into HaloPSA or MSPbots. The kit checks what was saved, repeats QA after a fix and waits for approval before closing the task.'
+};
 function openProject(p){
   one('#caseType').textContent=p.label;
   detail.innerHTML=`
     <h2 id="caseTitle">${p.title}</h2>
     <div class="modes">
       <button aria-pressed="true" aria-controls="play">Try it</button>
+      ${p===delivery?'<button aria-pressed="false" aria-controls="map">Capabilities</button>':''}
       <button aria-pressed="false" aria-controls="story">Case study</button>
       <button id="reset"><span aria-hidden="true">↺</span> Reset</button>
     </div>
@@ -91,16 +100,18 @@ function openProject(p){
       <div id="lab"></div>
       <p class="disclaimer">Simulation with sample data. Everything runs in your browser.</p>
     </section>
+    ${p===delivery?'<section hidden id="map" aria-label="Delivery Kit capability map"></section>':''}
     <section hidden id="story"><h3>The challenge</h3><p>${p.problem}</p>
       <h3>${p.section || 'My role'}</h3><p>${p.work}</p><p>${p.takeaway}</p>
     </section>`;
-  const play=one('#play'), story=one('#story'), reset=one('#reset');
+  const reset=one('#reset');
+  if(p===delivery) mountMap(one('#map'));
   const modes=detail.querySelectorAll('[aria-controls]');
   for(const button of modes) button.onclick=()=>{
-    const reading=button.getAttribute('aria-controls')==='story';
+    const target=button.getAttribute('aria-controls');
     for(const b of modes) b.setAttribute('aria-pressed',String(b===button));
-    play.hidden=reset.hidden=reading;
-    story.hidden=!reading;
+    for(const section of detail.querySelectorAll('section')) section.hidden=section.id!==target;
+    reset.hidden=target!=='play';
     modal.scrollTop=0;
   };
   function start(){
@@ -120,13 +131,14 @@ modal.onclose=()=>{
   if(location.hash.startsWith('#demo/')) history.replaceState(null,'','#work');
 };
 function openSharedDemo(){
-  const p=[onboarding,...projects].find(p=>location.hash==='#demo/'+p.id);
+  const p=[delivery,onboarding,...projects].find(p=>location.hash==='#demo/'+p.id);
   if(!p || modal.open)return;
-  const card=p===onboarding?one('#onboarding'):cards.children[projects.indexOf(p)];
+  const card=one('#'+p.id) || cards.querySelector('[data-project="'+p.id+'"]');
   (card || one('#work')).scrollIntoView({behavior:'instant'});
   card?.focus({preventScroll:true});
   openProject(p);
 }
+one('#delivery').onclick=()=>openProject(delivery);
 one('#onboarding').onclick=()=>openProject(onboarding);
 render('All');
 openSharedDemo();

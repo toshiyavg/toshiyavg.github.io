@@ -1,9 +1,10 @@
 # Jet Engay
 [Portfolio](https://toshiyavg.github.io/) · [Résumé](assets/Jet-Engay-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/jet-engay/)
 
-I lead the Professional Services team at MSPbots. My [background in graphic design](https://toshiyavg.github.io/#about) shapes how I present data in dashboards and reports. This portfolio features seven case studies in business intelligence, AI automation and team leadership.
+I lead the Professional Services team at MSPbots. My [background in graphic design](https://toshiyavg.github.io/#about) shapes how I present data in dashboards and reports. This portfolio features eight case studies in business intelligence, AI automation and team leadership.
 
 ## Explore the work
+- [Professional Services Delivery Kit](https://toshiyavg.github.io/#demo/delivery) — take a ticket through six stages, fix a reporting error and explore the capability map.
 - [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#demo/onboarding) — review a follow-up, check proposed access and approve a simulated account setup.
 - [AI Widget Builder](https://toshiyavg.github.io/#demo/widget) — chart eight weeks of sample data and model batch times at the pilot target.
 - [Service agreement profitability](https://toshiyavg.github.io/#demo/margin) — adjust pricing, labor and software costs to reach a target margin.
@@ -12,7 +13,7 @@ I lead the Professional Services team at MSPbots. My [background in graphic desi
 - [HaloPSA ticket workflows](https://toshiyavg.github.io/#demo/tickets) — triage five sample projects and compare your decisions with the suggested actions.
 - [BrightGauge migration](https://toshiyavg.github.io/#demo/migration) — find the settings that reconcile two dashboards week by week.
 
-The seven on-site examples run locally in the browser. They use illustrative data and do not connect to client systems, proprietary product code or live AI services.
+The eight on-site examples run locally in the browser. They use illustrative data and do not connect to client systems, proprietary product code or live AI services.
 
 ## Run locally
 From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). The site uses plain HTML, CSS, JavaScript and original SVG illustrations. No build step is required.
