@@ -54,6 +54,8 @@ const one=selector=>document.querySelector(selector);
 const cards=one('#cards'), modal=one('dialog'), detail=one('#detail');
 function render(filter){
   cards.replaceChildren();
+  const showArtifact = filter === 'All' || filter === 'AI';
+  one('#onboarding').hidden = !showArtifact;
   const visible=projects.filter(p=>filter==='All'||p.category===filter);
   for(const p of visible){
     const button=document.createElement('button');
@@ -63,11 +65,11 @@ function render(filter){
     button.onclick=()=>openProject(p);
     cards.append(button);
   }
-  one('#count').textContent=visible.length+' projects shown';
+  one('#count').textContent=visible.length + Number(showArtifact) + (visible.length === 1 && !showArtifact ? ' project shown' : ' projects shown');
 }
 function openProject(p){
   one('#caseType').textContent=p.label;
-  detail.innerHTML='<h2 id="caseTitle">'+p.title+'</h2><p>'+p.problem+'</p><h3>My role</h3><p>'+p.work+'</p><p>'+p.takeaway+'</p>';
+  detail.innerHTML='<h2 id="caseTitle">'+p.title+'</h2><p>'+p.problem+'</p><h3>'+(p.section || 'My role')+'</h3><p>'+p.work+'</p><p>'+p.takeaway+'</p>';
   const block=document.createElement('div');
   block.className='demo';
   block.innerHTML='<small>Interactive example</small>';
@@ -83,7 +85,7 @@ function openProject(p){
     };
     slider.oninput();
   } else if(p.choices){
-    block.innerHTML+='<label for="choice">'+(p.id==='scope'?'Sample reporting request':'Sample project status')+'</label><select id="choice">'+p.choices.map(c=>'<option>'+c+'</option>').join('')+'</select><p aria-live="polite"></p>';
+    block.innerHTML+='<label for="choice">'+(p.id==='scope'?'Sample reporting request':p.id==='onboarding'?'Sample ticket stage':'Sample project status')+'</label><select id="choice">'+p.choices.map(c=>'<option>'+c+'</option>').join('')+'</select><p aria-live="polite"></p>';
     const select=one('#choice');
     select.onchange=()=>block.querySelector('p').textContent=p.answers[select.selectedIndex];
     select.onchange();
@@ -104,5 +106,14 @@ modal.addEventListener('click',e=>{
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
   document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
   render(btn.dataset.filter);
+});
+one('#onboarding').onclick=()=>openProject({
+  id:'onboarding', label:'AI & automation · Pilot', title:'Microsoft 365 Onboarding Agent',
+  problem:'A new hire needs an account, but the ticket may be missing a job title or access details. How can a service desk collect the missing information without repeating work when the requester replies?',
+  section:'How the pilot worked',
+  work:'The agent checked the request, prepared a plan and drafted a single follow-up for missing details. A technician approved the plan and each client message. When the reply arrived, the agent resumed the original ConnectWise ticket.',
+  takeaway:'The team tested the full workflow in a dry run with simulated Microsoft 365 account changes. This example illustrates the decision points without connecting to any client system.',
+  choices:['A new request arrives','Details are missing','The requester replies','The plan is ready'],
+  answers:['Validate the request and prepare a plan for technician review.','Group the open questions into one message for the technician to approve.','Continue from the existing ticket and check what has already been done.','Review the proposed changes before simulating account setup and verifying the result.']
 });
 render('All');
