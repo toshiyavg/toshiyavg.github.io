@@ -1,7 +1,7 @@
 # Jet Engay
 [Portfolio](https://toshiyavg.github.io/) · [Résumé](assets/Jet-Engay-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/jet-engay/)
 
-I lead the Professional Services team at MSPbots. This portfolio features seven case studies in business intelligence, AI automation and team leadership.
+I lead the Professional Services team at MSPbots. My [background in graphic design](https://toshiyavg.github.io/#about) shapes how I present data in dashboards and reports. This portfolio features seven case studies in business intelligence, AI automation and team leadership.
 
 ## Explore the work
 - [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#onboarding) — explore a simulated onboarding workflow with technician approvals.
