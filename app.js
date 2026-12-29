@@ -43,10 +43,10 @@ const projects = [
   },
 ];
 const triage={
-  id:'triage', label:'AI & automation · Service desk', title:'AI Ticket Triage',
+  id:'triage', label:'AI & automation · Pilot', title:'AI Ticket Triage',
   problem:'A request for mailbox access and a report of a mailbox outage can sound similar. They call for different ticket types, and the right service agreement depends on the client.',
-  work:'I’m leading development of an AI agent that reads incoming requests and recommends a board, ticket type, subtype, status and service agreement. A key part of the work is distinguishing what the client needs from the words they happen to use.',
-  takeaway:'Try the two shared mailbox emails. Both ask for access, but one leaves out the mailbox name. In the simulation, that detail changes the suggested status without changing the team responsible.'
+  work:'I designed the initial workflow for Autotask, ConnectWise and HaloPSA, then handed it over to the development team. The agent uses the ticket text, client records, classification rules and past tickets to recommend a board, ticket type, subtype, status and service agreement.',
+  takeaway:'In the pilot, the agent applies its recommendations automatically. Staff give feedback after the update. Try the two mailbox examples to see how a missing inbox name changes the status while the same team keeps the ticket.'
 };
 const one=selector=>document.querySelector(selector);
 const cards=one('#cards'), modal=one('dialog'), detail=one('#detail');

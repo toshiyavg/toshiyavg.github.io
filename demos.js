@@ -299,7 +299,7 @@ demos.triage={
       ['Missing details','I need access to a shared inbox. I’ll send the mailbox name tomorrow.','send the mailbox name tomorrow','The access request is waiting on information from the client.','Microsoft 365 support covers shared inboxes.',[0,0,0,2,0]]
     ];
     const fields=[['Board','Service desk','Network operations'],['Ticket type','Service request','Incident'],['Subtype','Mailbox access','Internet outage'],['Status','New','In progress','Waiting on client'],['Agreement','Microsoft 365 support','Managed network services']];
-    function show(i,stage=0){
+    function show(i,stage=0,changes=[]){
       const [subject,email,phrase,reason,coverage,values]=samples[i];
       screen.innerHTML=tag('Incoming email · Sample 0'+(i+1))+'<h3>'+subject+'</h3><p>“'+(stage?email.replace(phrase,'<mark>'+phrase+'</mark>'):email)+'”</p>'+
         (stage?'<div class="note reveal"><b>What the agent picked up</b><br>'+reason+'</div><p>'+coverage+'</p>':'<div class="note">The client wrote an email. Which board should get the ticket, and what does the agreement cover?</div>');
@@ -308,23 +308,18 @@ demos.triage={
       one('#sample').onchange=e=>show(e.target.selectedIndex);
       const out=one('#triageOutput');
       if(!stage){
-        out.innerHTML='<h3>From email to ticket</h3><p>Run a simulated classification to see which words inform the agent’s choices across five fields.</p>'+action('Analyze email');
+        out.innerHTML='<h3>From email to ticket</h3><p>Run a simulated classification to see which words inform the agent’s choices across five fields.</p>'+action('Simulate automatic update');
         one('#next').onclick=()=>show(i,1);
       }else if(stage===1){
-        out.innerHTML='<div class="reveal">'+fields.map(([label,...opts],j)=>choices(label,opts,'field'+j)).join('')+'</div><div id="feedback"></div>'+action('Review & route');
+        out.innerHTML=report('Sample ticket updated automatically. Edit a field to suggest a correction or leave the values as they are.')+fields.map(([label,...opts],j)=>choices(label,opts,'field'+j)).join('')+action('Record sample feedback');
         const controls=values.map((value,j)=>{
           const el=one('#field'+j);
           el.selectedIndex=value;
-          el.onchange=()=>one('#feedback').replaceChildren();
           return el;
         });
-        one('#next').onclick=()=>{
-          const errors=controls.flatMap((el,j)=>el.selectedIndex===values[j]?[]:[fields[j][0]]);
-          if(errors.length)one('#feedback').innerHTML=report('Check the sample email and coverage again. Review '+errors.join(', ')+'.',false);
-          else show(i,2);
-        };
+        one('#next').onclick=()=>show(i,2,controls.flatMap((el,j)=>el.selectedIndex===values[j]?[]:[fields[j][0]+' · '+fields[j][values[j]+1]+' → '+el.selectedOptions[0].textContent]));
       }else{
-        out.innerHTML='<h3>Sample ticket routed</h3>'+report('Sent to '+fields[0][values[0]+1]+' in this simulation.')+fields.slice(1).map(([label,...opts],j)=>'<p><b>'+label+'</b><br>'+opts[values[j+1]]+'</p>').join('')+action('Next email');
+        out.innerHTML='<h3>Sample feedback</h3>'+report('The agent routed the ticket to '+fields[0][values[0]+1]+' before review.')+(changes.length?'<p>Suggested corrections</p>'+changes.map(c=>'<p>'+c+'</p>').join(''):'<p>All five fields confirmed.</p>')+action('Next email');
         one('#next').onclick=()=>show((i+1)%samples.length);
       }
       out.tabIndex=-1;

@@ -49,10 +49,10 @@ function mountArchitecture(panel,steps){
 }
 
 workflows.triage=[
-  ['ticket','Intake','Read the email','Start with the request','The sample email describes a problem in the client’s own words. The demo uses the subject and message to illustrate how an agent classifies a ticket.'],
-  ['plan','Context','Identify intent','Separate a request from an incident','“Give me access” suggests a permission change. “Nobody can get online” points to an interruption in service.'],
-  ['build','Categories','Set type and subtype','Choose a specific category','The type describes the kind of work. The subtype narrows it down to mailbox access or an internet outage in these examples.'],
-  ['reply','Ownership','Choose board and status','Decide who acts next','The board identifies the team. The status reflects whether the work is new, underway or waiting for a client reply.'],
-  ['check','Coverage','Match agreement','Check the scope of support','The sample agreements cover different services. Network support covers an office outage, while Microsoft 365 support covers a mailbox request.'],
-  ['send','Routing','Review the ticket','Inspect the suggested fields','In the simulation, you can edit each field and check the combination against the sample rules before routing. No live tickets are changed.']
+  ['ticket','Intake','Read the request','Start with the service ticket','The pilot covers Autotask, ConnectWise and HaloPSA. The agent reads the ticket text to identify what the client needs.'],
+  ['plan','Context','Check the context','Look beyond keywords','The agent considers client records, classification rules and past tickets. A mailbox permission request and a mailbox outage need different responses.'],
+  ['build','Categories','Set type and subtype','Identify the work','The agent recommends a ticket type and subtype. For example, a request for mailbox access falls under service requests, while an outage is an incident.'],
+  ['reply','Routing','Match the fields','Choose the team, status and agreement','The agent recommends a board, a status and a service agreement. In the sample, a missing mailbox name changes the status to waiting on the client.'],
+  ['send','PSA','Update the ticket','Apply the recommendations','The agent writes the five fields to the ticket automatically. It does not wait for a technician to approve the classification.'],
+  ['check','Feedback','Review the result','Give feedback after the update','Staff can flag a classification that needs correction after the agent updates the ticket. The demo keeps all feedback in the browser.']
 ];
