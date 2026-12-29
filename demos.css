@@ -271,3 +271,14 @@ button.kitBar:hover b,button.kitBar[aria-pressed=true] b{background:#89f1d0}
   .modes:has([aria-controls=architecture]) #reset{margin-left:0}
   .modes:has([aria-controls=map]) #reset{margin-left:auto}
 }
+@media(min-width:741px){
+.featuredProjects article:first-child{grid-column:1/-1}
+#delivery{display:grid;grid-template-columns:42% 1fr;align-items:center}
+#delivery img{object-fit:cover;height:100%}
+#delivery .featureInfo{align-self:stretch;justify-content:center}
+}
+@media(min-width:741px) and (max-width:930px){.feature:has(#delivery) .diagramLink{margin-left:calc(42% + 25px)}}
+.triage .field{margin:5px 0 2px}
+.triage select{margin-top:3px;padding-block:7px}
+.triage .desk{padding-block:15px}
+.triage .screen .note{color:#193871}

@@ -10,7 +10,7 @@ The Delivery Kit reduced hands-on analyst time for reporting work by 80%. The AI
 - [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#demo/onboarding) — review a follow-up, check proposed access and approve a simulated account setup. [View the onboarding architecture](https://toshiyavg.github.io/#architecture/onboarding).
 - [AI Widget Builder](https://toshiyavg.github.io/#demo/widget) — chart eight weeks of sample data and estimate batch times with the new workflow.
 - [Service agreement profitability](https://toshiyavg.github.io/#demo/margin) — adjust pricing, labor and software costs to reach a target margin.
-- [AI Ticket Triage](https://toshiyavg.github.io/#demo/triage) — compare ticket age, client priority and cancellation risk in a sample queue.
+- [AI Ticket Triage](https://toshiyavg.github.io/#demo/triage) — review board, ticket type, subtype, status and service agreement for a sample request.
 - [Project scoping](https://toshiyavg.github.io/#demo/scope) — define reporting rules and download a sample brief with acceptance criteria.
 - [Capacity planning](https://toshiyavg.github.io/#demo/capacity) — model a month of demand and see how many projects fit.
 - [HaloPSA ticket workflows](https://toshiyavg.github.io/#demo/tickets) — triage five sample projects and compare your decisions with the suggested actions.

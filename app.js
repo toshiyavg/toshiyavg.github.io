@@ -18,7 +18,7 @@ const projects = [
     summary:'A draft that helps an analyst decide what to reuse, what to build and what to ask the client.',
     problem:'A request like “show me how quickly we respond” leaves important details open. Which tickets count? Do weekends count? What qualifies as a first response?',
     work:'I designed a scoping agent with read-only access to client systems. It checks feasibility, looks for dashboards or widgets we can reuse and drafts the scope. An analyst reviews the draft and checks the acceptance criteria with the client.',
-    takeaway:'The scope defines what we’ll deliver. My separate AI Ticket Triage project helps us decide which requests to handle first.',
+    takeaway:'The scope defines what we’ll deliver. Separately, I proposed ranking requests by age, client priority and cancellation risk.',
   },
   {
     id:'capacity',category:'Team',label:'Team leadership',title:'Planning for 30 days of demand',
@@ -41,19 +41,18 @@ const projects = [
     work:'I led work on the self-service migration from BrightGauge to MSPbots and identified the permissions and dashboard settings clients need. I tracked completed migrations and turnaround times so we could plan how much work the team could take on.',
     takeaway:'The checks in the demo illustrate how I would verify a migration using a known reporting period. They use no client credentials or production systems.',
   },
-  {
-    id:'triage',category:'AI',label:'AI & automation',title:'AI Ticket Triage',
-    summary:'I’m spearheading AI Ticket Triage to help analysts decide which requests need attention first.',
-    problem:'An older request has been waiting for a week. A new one comes in from a client who may cancel. Which should the team pick up first?',
-    work:'I’m leading the effort to turn our prioritization rules into an AI-assisted queue. I proposed using how long a ticket has been open, the client’s priority level and the risk of cancellation.',
-    takeaway:'The demo lets you change how much each factor matters. The tickets and scoring rules are illustrative.'
-  }
 ];
+const triage={
+  id:'triage', label:'AI & automation · Service desk', title:'AI Ticket Triage',
+  problem:'A request for mailbox access and a report of a mailbox outage can sound similar. They call for different ticket types, and the right service agreement depends on the client.',
+  work:'I’m spearheading the project to use AI to classify incoming tickets. The goal is to match each request to the right board, type, subtype, status and service agreement.',
+  takeaway:'In this example, compare the suggested fields with the request and the sample coverage rules. Correct any mismatch before routing the ticket.'
+};
 const one=selector=>document.querySelector(selector);
 const cards=one('#cards'), modal=one('dialog'), detail=one('#detail');
 function render(filter){
   cards.replaceChildren();
-  const featured=filter==='All'||filter==='AI'?2:0;
+  const featured=filter==='All'||filter==='AI'?3:0;
   one('.featuredProjects').hidden=!featured;
   const visible=projects.filter(p=>filter==='All'||p.category===filter);
   for(const p of visible){
@@ -150,13 +149,14 @@ function openSharedDemo(){
   const match=location.hash.match(/^#(demo|architecture|story|map)\/([a-z]+)$/);
   if(!match || modal.open)return;
   const [,route,id]=match;
-  const p=[delivery,onboarding,...projects].find(p=>p.id===id);
+  const p=[delivery,onboarding,triage,...projects].find(p=>p.id===id);
   if(!p || (route==='architecture'&&!workflows[id]) || (route==='map'&&p!==delivery))return;
   const card=one('#'+p.id) || cards.querySelector('[data-project="'+p.id+'"]');
   (card || one('#work')).scrollIntoView({behavior:'instant'});
   card?.focus({preventScroll:true});
   openProject(p,route==='demo'?'play':route);
 }
+one('#triage').onclick=()=>openProject(triage);
 one('#delivery').onclick=()=>openProject(delivery);
 one('#onboarding').onclick=()=>openProject(onboarding);
 render('All');

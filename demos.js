@@ -292,20 +292,26 @@ demos.migration={
 };
 
 demos.triage={
-  cta:'Rank a sample queue',
   mount(screen,desk){
-    const queue=[['Dashboard update',8,0,0],['Report correction',4,1,0],['Missing data',2,0,1]];
-    desk.innerHTML='<h3>What should come first?</h3><p>Give each ticket one point per day open. Add extra points for priority clients or cancellation risk.</p>'+
-      range('Priority client','priorityPoints',0,12,5)+range('Cancellation risk','riskPoints',0,12,8)+
-      '<p>Sample rules only. Older tickets win ties.</p>';
-    screen.innerHTML=tag('Sample queue')+'<div aria-live="polite" id="ranked"></div>';
-    function rank(){
-      const priority=readRange('priorityPoints'),risk=readRange('riskPoints');
-      const rows=queue.map(([title,days,vip,flag])=>({title,days,reason:vip?'Priority client':flag?'Cancellation risk':'Standard',score:days+vip*priority+flag*risk}));
-      rows.sort((a,b)=>b.score-a.score||b.days-a.days);
-      one('#ranked').innerHTML=rows.map((row,i)=>'<div class="queueRow"><div><strong>'+(i+1)+'. '+row.title+'</strong><div class="sub">'+row.days+' days · '+row.reason+'</div></div><span class="status s1">'+row.score+' pts</span></div>').join('');
+    const samples=[
+      ['Mailbox access','Please give me access to the shared finance inbox.','The service desk handles mailbox permissions under Microsoft 365 support. New requests start as New.',[0,0,0,0,0],1],
+      ['Office outage','Everyone in our office lost internet access. A technician is already investigating.','Network operations handles outages under managed network services. The technician has started work.',[1,1,1,1,1],4],
+      ['Missing details','I need access to a shared inbox. I’ll send the mailbox name tomorrow.','The service desk handles permissions under Microsoft 365 support. The team has asked for the missing mailbox name.',[0,0,0,2,0],3]
+    ];
+    const fields=[['Board','Service desk','Network operations'],['Ticket type','Service request','Incident'],['Subtype','Mailbox access','Internet outage'],['Status','New','In progress','Waiting on client'],['Agreement','Microsoft 365 support','Managed network services']];
+    function show(i){
+      const [title,request,rule,expected,wrong]=samples[i];
+      screen.innerHTML=tag('Sample ticket')+'<h3>'+title+'</h3><p>“'+request+'”</p><div class="note">'+rule+'</div>';
+      desk.innerHTML=choices('Sample request',samples.map(r=>r[0]),'sample')+'<p>One suggested field is wrong. Check the ticket and fix it.</p>'+fields.map(([label,...options],j)=>choices(label,options,'field'+j)).join('')+'<div id="feedback"></div>'+action('Check routing');
+      one('#sample').selectedIndex=i;
+      one('#sample').onchange=e=>show(e.target.selectedIndex);
+      const inputs=fields.map((_,j)=>one('#field'+j));
+      inputs.forEach((el,j)=>{el.selectedIndex=j===wrong?Number(!expected[j]):expected[j];el.onchange=()=>one('#feedback').replaceChildren()});
+      one('#next').onclick=()=>{
+        const errors=inputs.flatMap((el,j)=>el.selectedIndex===expected[j]?[]:[fields[j][0]]);
+        one('#feedback').innerHTML=errors.length?report('Review these fields — '+errors.join(', '),false):report('All five fields match. Ready for '+fields[0][expected[0]+1]+'.');
+      };
     }
-    desk.oninput=rank;
-    rank();
+    show(0);
   }
 };
