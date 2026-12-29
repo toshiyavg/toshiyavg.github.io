@@ -290,3 +290,22 @@ demos.migration={
     compare();
   }
 };
+
+demos.triage={
+  cta:'Rank a sample queue',
+  mount(screen,desk){
+    const queue=[['Dashboard update',8,0,0],['Report correction',4,1,0],['Missing data',2,0,1]];
+    desk.innerHTML='<h3>What should come first?</h3><p>Give each ticket one point per day open. Add extra points for priority clients or cancellation risk.</p>'+
+      range('Priority client','priorityPoints',0,12,5)+range('Cancellation risk','riskPoints',0,12,8)+
+      '<p>Sample rules only. Older tickets win ties.</p>';
+    screen.innerHTML=tag('Sample queue')+'<div aria-live="polite" id="ranked"></div>';
+    function rank(){
+      const priority=readRange('priorityPoints'),risk=readRange('riskPoints');
+      const rows=queue.map(([title,days,vip,flag])=>({title,days,reason:vip?'Priority client':flag?'Cancellation risk':'Standard',score:days+vip*priority+flag*risk}));
+      rows.sort((a,b)=>b.score-a.score||b.days-a.days);
+      one('#ranked').innerHTML=rows.map((row,i)=>'<div class="queueRow"><div><strong>'+(i+1)+'. '+row.title+'</strong><div class="sub">'+row.days+' days · '+row.reason+'</div></div><span class="status s1">'+row.score+' pts</span></div>').join('');
+    }
+    desk.oninput=rank;
+    rank();
+  }
+};

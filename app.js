@@ -18,7 +18,7 @@ const projects = [
     summary:'A draft that helps an analyst decide what to reuse, what to build and what to ask the client.',
     problem:'A request like “show me how quickly we respond” leaves important details open. Which tickets count? Do weekends count? What qualifies as a first response?',
     work:'I designed a scoping agent with read-only access to client systems. It checks feasibility, looks for dashboards or widgets we can reuse and drafts the scope. An analyst reviews the draft and checks the acceptance criteria with the client.',
-    takeaway:'I also proposed ranking incoming tickets by age, client priority and risk of cancellation. That decision is separate from defining the scope.',
+    takeaway:'The scope defines what we’ll deliver. My separate AI Ticket Triage project helps us decide which requests to handle first.',
   },
   {
     id:'capacity',category:'Team',label:'Team leadership',title:'Planning for 30 days of demand',
@@ -40,6 +40,13 @@ const projects = [
     problem:'Two dashboards can look alike and still use different filters, connections and calculations. Preparing a migration means understanding those details first.',
     work:'I led work on the self-service migration from BrightGauge to MSPbots and identified the permissions and dashboard settings clients need. I tracked completed migrations and turnaround times so we could plan how much work the team could take on.',
     takeaway:'The checks in the demo illustrate how I would verify a migration using a known reporting period. They use no client credentials or production systems.',
+  },
+  {
+    id:'triage',category:'AI',label:'AI & automation',title:'AI Ticket Triage',
+    summary:'I’m spearheading AI Ticket Triage to help analysts decide which requests need attention first.',
+    problem:'An older request has been waiting for a week. A new one comes in from a client who may cancel. Which should the team pick up first?',
+    work:'I’m leading the effort to turn our prioritization rules into an AI-assisted queue. I proposed using how long a ticket has been open, the client’s priority level and the risk of cancellation.',
+    takeaway:'The demo lets you change how much each factor matters. The tickets and scoring rules are illustrative.'
   }
 ];
 const one=selector=>document.querySelector(selector);
