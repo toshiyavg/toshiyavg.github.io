@@ -47,3 +47,12 @@ function mountArchitecture(panel,steps){
   nodes.forEach((node,i)=>node.onclick=()=>inspect(i));
   inspect(0);
 }
+
+workflows.triage=[
+  ['ticket','Intake','Read the email','Start with the request','The sample email describes a problem in the client’s own words. The demo uses the subject and message to illustrate how an agent classifies a ticket.'],
+  ['plan','Context','Identify intent','Separate a request from an incident','“Give me access” suggests a permission change. “Nobody can get online” points to an interruption in service.'],
+  ['build','Categories','Set type and subtype','Choose a specific category','The type describes the kind of work. The subtype narrows it down to mailbox access or an internet outage in these examples.'],
+  ['reply','Ownership','Choose board and status','Decide who acts next','The board identifies the team. The status reflects whether the work is new, underway or waiting for a client reply.'],
+  ['check','Coverage','Match agreement','Check the scope of support','The sample agreements cover different services. Network support covers an office outage, while Microsoft 365 support covers a mailbox request.'],
+  ['send','Routing','Review the ticket','Inspect the suggested fields','In the simulation, you can edit each field and check the combination against the sample rules before routing. No live tickets are changed.']
+];

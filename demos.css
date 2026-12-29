@@ -282,3 +282,7 @@ button.kitBar:hover b,button.kitBar[aria-pressed=true] b{background:#89f1d0}
 .triage select{margin-top:3px;padding-block:7px}
 .triage .desk{padding-block:15px}
 .triage .screen .note{color:#193871}
+.triage mark{background:#a3efd7;color:#102344;border-radius:3px;padding:1px 2px}
+#triageOutput h3{margin-top:16px}
+#triageOutput:focus{outline:none}
+.triage .screen p{line-height:1.6}

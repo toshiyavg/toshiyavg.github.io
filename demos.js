@@ -294,23 +294,41 @@ demos.migration={
 demos.triage={
   mount(screen,desk){
     const samples=[
-      ['Mailbox access','Please give me access to the shared finance inbox.','The service desk handles mailbox permissions under Microsoft 365 support. New requests start as New.',[0,0,0,0,0],1],
-      ['Office outage','Everyone in our office lost internet access. A technician is already investigating.','Network operations handles outages under managed network services. The technician has started work.',[1,1,1,1,1],4],
-      ['Missing details','I need access to a shared inbox. I’ll send the mailbox name tomorrow.','The service desk handles permissions under Microsoft 365 support. The team has asked for the missing mailbox name.',[0,0,0,2,0],3]
+      ['Shared mailbox','Hi, could you give me access to the finance inbox? I start covering it on Monday.','give me access','A permissions request, not a mail outage.','Microsoft 365 support covers mailbox permissions.',[0,0,0,0,0]],
+      ['Office offline','Nobody in the office can get online. A technician is already investigating. Any update?','Nobody in the office can get online','An office-wide incident. A technician has started work.','Managed network services covers the office connection.',[1,1,1,1,1]],
+      ['Missing details','I need access to a shared inbox. I’ll send the mailbox name tomorrow.','send the mailbox name tomorrow','The access request is waiting on information from the client.','Microsoft 365 support covers shared inboxes.',[0,0,0,2,0]]
     ];
     const fields=[['Board','Service desk','Network operations'],['Ticket type','Service request','Incident'],['Subtype','Mailbox access','Internet outage'],['Status','New','In progress','Waiting on client'],['Agreement','Microsoft 365 support','Managed network services']];
-    function show(i){
-      const [title,request,rule,expected,wrong]=samples[i];
-      screen.innerHTML=tag('Sample ticket')+'<h3>'+title+'</h3><p>“'+request+'”</p><div class="note">'+rule+'</div>';
-      desk.innerHTML=choices('Sample request',samples.map(r=>r[0]),'sample')+'<p>One suggested field is wrong. Check the ticket and fix it.</p>'+fields.map(([label,...options],j)=>choices(label,options,'field'+j)).join('')+'<div id="feedback"></div>'+action('Check routing');
+    function show(i,stage=0){
+      const [subject,email,phrase,reason,coverage,values]=samples[i];
+      screen.innerHTML=tag('Incoming email · Sample 0'+(i+1))+'<h3>'+subject+'</h3><p>“'+(stage?email.replace(phrase,'<mark>'+phrase+'</mark>'):email)+'”</p>'+
+        (stage?'<div class="note reveal"><b>What the agent picked up</b><br>'+reason+'</div><p>'+coverage+'</p>':'<div class="note">The client wrote an email. Which board should get the ticket, and what does the agreement cover?</div>');
+      desk.innerHTML=choices('Choose a sample email',samples.map(s=>s[0]),'sample')+'<div id="triageOutput"></div>';
       one('#sample').selectedIndex=i;
       one('#sample').onchange=e=>show(e.target.selectedIndex);
-      const inputs=fields.map((_,j)=>one('#field'+j));
-      inputs.forEach((el,j)=>{el.selectedIndex=j===wrong?Number(!expected[j]):expected[j];el.onchange=()=>one('#feedback').replaceChildren()});
-      one('#next').onclick=()=>{
-        const errors=inputs.flatMap((el,j)=>el.selectedIndex===expected[j]?[]:[fields[j][0]]);
-        one('#feedback').innerHTML=errors.length?report('Review these fields — '+errors.join(', '),false):report('All five fields match. Ready for '+fields[0][expected[0]+1]+'.');
-      };
+      const out=one('#triageOutput');
+      if(!stage){
+        out.innerHTML='<h3>From email to ticket</h3><p>Run a simulated classification to see which words inform the agent’s choices across five fields.</p>'+action('Analyze email');
+        one('#next').onclick=()=>show(i,1);
+      }else if(stage===1){
+        out.innerHTML='<div class="reveal">'+fields.map(([label,...opts],j)=>choices(label,opts,'field'+j)).join('')+'</div><div id="feedback"></div>'+action('Review & route');
+        const controls=values.map((value,j)=>{
+          const el=one('#field'+j);
+          el.selectedIndex=value;
+          el.onchange=()=>one('#feedback').replaceChildren();
+          return el;
+        });
+        one('#next').onclick=()=>{
+          const errors=controls.flatMap((el,j)=>el.selectedIndex===values[j]?[]:[fields[j][0]]);
+          if(errors.length)one('#feedback').innerHTML=report('Check the sample email and coverage again. Review '+errors.join(', ')+'.',false);
+          else show(i,2);
+        };
+      }else{
+        out.innerHTML='<h3>Sample ticket routed</h3>'+report('Sent to '+fields[0][values[0]+1]+' in this simulation.')+fields.slice(1).map(([label,...opts],j)=>'<p><b>'+label+'</b><br>'+opts[values[j+1]]+'</p>').join('')+action('Next email');
+        one('#next').onclick=()=>show((i+1)%samples.length);
+      }
+      out.tabIndex=-1;
+      if(stage)out.focus({preventScroll:true});
     }
     show(0);
   }

@@ -45,8 +45,8 @@ const projects = [
 const triage={
   id:'triage', label:'AI & automation · Service desk', title:'AI Ticket Triage',
   problem:'A request for mailbox access and a report of a mailbox outage can sound similar. They call for different ticket types, and the right service agreement depends on the client.',
-  work:'I’m spearheading the project to use AI to classify incoming tickets. The goal is to match each request to the right board, type, subtype, status and service agreement.',
-  takeaway:'In this example, compare the suggested fields with the request and the sample coverage rules. Correct any mismatch before routing the ticket.'
+  work:'I’m leading development of an AI agent that reads incoming requests and recommends a board, ticket type, subtype, status and service agreement. A key part of the work is distinguishing what the client needs from the words they happen to use.',
+  takeaway:'Try the two shared mailbox emails. Both ask for access, but one leaves out the mailbox name. In the simulation, that detail changes the suggested status without changing the team responsible.'
 };
 const one=selector=>document.querySelector(selector);
 const cards=one('#cards'), modal=one('dialog'), detail=one('#detail');
@@ -93,7 +93,7 @@ const delivery={
   takeaway:'The kit cut hands-on analyst time for reporting work by 80%. Analysts still approve changes in HaloPSA and MSPbots. The kit checks the saved result, reruns QA after each fix and waits for approval before closing the task.'
 };
 for(const b of document.querySelectorAll('[data-architecture]')){
-  b.onclick=()=>openProject(b.dataset.architecture==='delivery'?delivery:onboarding,'architecture');
+  b.onclick=()=>openProject(({delivery,onboarding,triage})[b.dataset.architecture],'architecture');
 }
 function openProject(p,initial='play'){
   const flow=workflows[p.id];
