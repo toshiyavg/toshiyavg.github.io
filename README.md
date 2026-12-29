@@ -3,10 +3,12 @@
 
 I lead the Professional Services team at MSPbots. My [background in graphic design](https://toshiyavg.github.io/#about) shapes how I present data in dashboards and reports. This portfolio features eight case studies in business intelligence, AI automation and team leadership.
 
+The Delivery Kit reduced hands-on analyst time for reporting work by 80%. The AI Widget Builder saved 500 hours by cutting creation time from 30 to 15 minutes per widget.
+
 ## Explore the work
-- [Professional Services Delivery Kit](https://toshiyavg.github.io/#demo/delivery) — take a ticket through six stages, fix a reporting error and explore the capability map.
-- [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#demo/onboarding) — review a follow-up, check proposed access and approve a simulated account setup.
-- [AI Widget Builder](https://toshiyavg.github.io/#demo/widget) — chart eight weeks of sample data and model batch times at the pilot target.
+- [Professional Services Delivery Kit](https://toshiyavg.github.io/#demo/delivery) — take a ticket through six stages, fix a reporting error and explore the capability map. [View the Delivery Kit architecture](https://toshiyavg.github.io/#architecture/delivery).
+- [Microsoft 365 Onboarding Agent](https://toshiyavg.github.io/#demo/onboarding) — review a follow-up, check proposed access and approve a simulated account setup. [View the onboarding architecture](https://toshiyavg.github.io/#architecture/onboarding).
+- [AI Widget Builder](https://toshiyavg.github.io/#demo/widget) — chart eight weeks of sample data and estimate batch times with the new workflow.
 - [Service agreement profitability](https://toshiyavg.github.io/#demo/margin) — adjust pricing, labor and software costs to reach a target margin.
 - [Project scoping](https://toshiyavg.github.io/#demo/scope) — define reporting rules and download a sample brief with acceptance criteria.
 - [Capacity planning](https://toshiyavg.github.io/#demo/capacity) — model a month of demand and see how many projects fit.

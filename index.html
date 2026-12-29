@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jet Engay — Business Intelligence &amp; Automation</title>
+<title>Jet Engay — AI Agents, Business Intelligence &amp; Automation</title>
 <meta name="description" content="Jet Engay leads five data analysts at MSPbots. Explore case studies in business intelligence, AI tools, and service delivery.">
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="demos.css?v=3">
-<script src="demos.js?v=3" defer></script>
-<script src="delivery.js?v=3" defer></script>
-<script src="app.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="demos.css?v=4">
+<script src="demos.js?v=4" defer></script>
+<script src="delivery.js?v=4" defer></script>
+<script src="architecture.js?v=4" defer></script>
+<script src="app.js?v=4" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
 <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="35" height="35">Jet Engay</a>
 <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="resume" href="assets/Jet-Engay-Resume.pdf?v=agents" download>Résumé <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M3 13v5h14v-5"/></svg></a>
+<a class="resume" href="assets/Jet-Engay-Resume.pdf?v=projects" download>Résumé <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M3 13v5h14v-5"/></svg></a>
 </header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="intro">
@@ -40,23 +41,25 @@
 <div class="title"><h2>Selected work</h2><div class="filters" aria-label="Filter by project type" role="group"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="AI">AI &amp; automation</button><button aria-pressed="false" data-filter="BI">BI &amp; reporting</button><button aria-pressed="false" data-filter="Team">Leadership</button></div></div>
 <p id="count" class="sr" aria-live="polite"></p>
 <div class="featuredProjects">
-<button id="delivery" class="feature" aria-haspopup="dialog" type="button">
+<article class="feature"><button id="delivery" class="featureMain" aria-haspopup="dialog" type="button">
 <img src="assets/delivery.svg" width="560" height="292" alt="">
-<span class="featureInfo"><small>AI &amp; automation · Claude</small>
+<span class="featureInfo"><small>AI &amp; automation · Claude <span class="live">Live</span></small>
 <strong>Professional Services Delivery Kit</strong>
-<span class="description">Take a reporting request from the first ticket to the closing note. Catch a faulty filter before the dashboard goes out.</span>
+<span class="description"><b>80% less hands-on analyst time</b> on reporting work. Try a sample ticket and catch a faulty filter before the dashboard goes out.</span>
 <span class="plain">Run a sample ticket <span aria-hidden="true">↗</span></span></span>
 </button>
-<button id="onboarding" class="feature" aria-haspopup="dialog" type="button">
+<button class="diagramLink" data-architecture="delivery" aria-haspopup="dialog" aria-label="View Delivery Kit architecture">View architecture <span aria-hidden="true">↗</span></button></article>
+<article class="feature"><button id="onboarding" class="featureMain" aria-haspopup="dialog" type="button">
 <img src="assets/onboarding.svg" width="560" height="292" alt="">
-<span class="featureInfo"><small>AI &amp; automation · Pilot</small>
+<span class="featureInfo"><small>AI &amp; automation · ConnectWise <span class="live">Live</span></small>
 <strong>Microsoft 365 Onboarding Agent</strong>
-<span class="description">An AI assistant for onboarding requests in ConnectWise, with a technician approving the plan and client messages.</span>
+<span class="description">The agent picks up the same ticket when a requester replies. A technician approves the account plan and every client message.</span>
 <span class="plain">Try the simulation <span aria-hidden="true">↗</span></span></span>
 </button>
+<button class="diagramLink" data-architecture="onboarding" aria-haspopup="dialog" aria-label="View Onboarding Agent architecture">View architecture <span aria-hidden="true">↗</span></button></article>
 </div>
 <div id="cards"></div>
-<noscript><p>Enable JavaScript for interactive project examples, or <a href="assets/Jet-Engay-Resume.pdf?v=agents">read the project summaries in my résumé</a>.</p></noscript>
+<noscript><p>Enable JavaScript for interactive project examples, or <a href="assets/Jet-Engay-Resume.pdf?v=projects">read the project summaries in my résumé</a>.</p></noscript>
 </section>
 <section class="wrap block about" id="about">
 <div><div class="eyebrow"><i></i>About me</div><h2>From design<br>to data<span>.</span></h2>
@@ -64,7 +67,7 @@
 <p>I joined MSPbots as a data analyst intern in June 2022. Working in technical support taught me to trace a number back to its source when a report looked wrong.</p>
 <p>Today I lead a team of analysts. I help clients decide what to measure, coach the team through SQL and API issues, and build tools for the work we do most often.</p>
 <div class="tools"><small>Design tools</small><ul><li>Adobe Illustrator</li><li>Figma</li><li>Canva</li></ul></div>
-<a class="plain" href="assets/Jet-Engay-Resume.pdf?v=agents" download>Download my résumé <span aria-hidden="true">↓</span></a></div>
+<a class="plain" href="assets/Jet-Engay-Resume.pdf?v=projects" download>Download my résumé <span aria-hidden="true">↓</span></a></div>
 <div class="career">
 <section><small>Jan 2026 – Present</small><h3>Professional Services Team Lead</h3><p>MSPbots · Client delivery, AI initiatives and analyst development</p></section>
 <section><small>Jul 2024 – Dec 2025</small><h3>Technical Project Engineer</h3><p>MSPbots · PostgreSQL, custom dashboards, API integrations and Writeback</p></section>
@@ -77,7 +80,7 @@
 </main>
 <footer id="contact"><div class="wrap"><div class="eyebrow"><i></i>Contact</div><h2>Let’s talk<span>.</span></h2>
 <a class="email" href="mailto:engayjet2012@gmail.com">engayjet2012@gmail.com ↗</a>
-<div class="end"><a href="https://github.com/toshiyavg">GitHub ↗</a><a href="https://www.linkedin.com/in/jet-engay/">LinkedIn ↗</a><a href="assets/Jet-Engay-Resume.pdf?v=agents" download>Résumé ↓</a><a href="#top">Back to top ↑</a></div>
+<div class="end"><a href="https://github.com/toshiyavg">GitHub ↗</a><a href="https://www.linkedin.com/in/jet-engay/">LinkedIn ↗</a><a href="assets/Jet-Engay-Resume.pdf?v=projects" download>Résumé ↓</a><a href="#top">Back to top ↑</a></div>
 </div></footer>
 <dialog aria-labelledby="caseTitle"><div class="modalHead"><small id="caseType"></small><button id="close" aria-label="Close project">×</button></div><div id="detail"></div></dialog>
 </body></html>

@@ -202,3 +202,72 @@ dialog p{margin-top:10px;font-size:15px;line-height:1.45}
 button.kitBar{width:100%}
 button.kitBar:hover b,button.kitBar[aria-pressed=true] b{background:#89f1d0}
 #breakdown{color:#cde0ff;font-size:13px;line-height:1.4;font-weight:400;letter-spacing:0;margin-top:10px}
+
+/* Project diagrams and the separate entry points on each featured card. */
+.feature{position:relative}
+.featureMain{display:flex;flex-direction:column;text-align:left;flex:1;width:100%}
+.featureMain:focus-visible{outline-offset:-4px}
+.diagramLink{position:absolute;right:25px;bottom:25px;color:var(--muted);font-size:15px;line-height:24.8px;font-weight:600}
+.diagramLink:hover{text-decoration:underline;color:var(--blue)}
+.feature:has(.diagramLink:hover) .plain{text-decoration:none}
+.modes{flex-wrap:wrap;row-gap:0}
+.blueprint{border-radius:14px 14px 0 0;padding:21px 26px 26px;background:radial-gradient(#779de23d 1px,transparent 1px) 0 0/16px 16px,#122344}
+.flowIntro{color:#d5e3ff;font-size:14px;margin-bottom:15px}
+.diagram{--space:34px;padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space)}
+.diagram li{position:relative;--angle:0deg;--x:calc(100% + var(--space)/2);--y:50%}
+.diagram li:nth-child(4){grid-column:3;grid-row:2}
+.diagram li:nth-child(5){grid-column:2;grid-row:2}
+.diagram li:nth-child(6){grid-column:1;grid-row:2}
+.diagram li:nth-child(3){--x:50%;--y:calc(100% + var(--space)/2);--angle:90deg}
+.diagram li:is(:nth-child(4),:nth-child(5)){--x:calc(var(--space)/-2);--angle:180deg}
+.diagram li:not(:last-child)::after{content:"";position:absolute;width:calc(var(--space) - 6px);height:14px;top:var(--y);left:var(--x);transform:translate(-50%,-50%) rotate(var(--angle));background:#a9c3ef;clip-path:polygon(0 43%,72% 43%,72% 10%,100% 50%,72% 90%,72% 57%,0 57%)}
+.diagram button{width:100%;height:100%;text-align:left;background:#1e365d;padding:14px;border:1px solid #5874a3;border-radius:10px;color:#fff}
+.diagram button:hover{border-color:#97f6d2}
+.diagram button span{display:flex;align-items:center;gap:8px;font:600 12px/1.4 var(--mono);color:#b9cffd}
+.diagram svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.diagram strong{display:block;letter-spacing:-.02em;line-height:1.2;margin-top:9px;font-size:17px}
+.diagram [aria-pressed=true]{color:#102444;background:#b9f5e1;border-color:#b9f5e1}
+.diagram [aria-pressed=true] span{color:#13584d}
+#flowDetail{border:1px solid #d4dbea;border-top:none;background:white;padding:22px 26px;border-radius:0 0 14px 14px;min-height:156px}
+#flowDetail p{font-size:16px}
+@media(min-width:741px) and (max-width:930px), (max-width:420px){
+  .feature .featureInfo{padding-bottom:10px}
+  .diagramLink{position:static;align-self:flex-start;margin:0 25px 18px}
+}
+@media(max-width:740px){
+  .diagramLink{right:20px;bottom:22px;margin-inline:20px;font-size:14px;line-height:23px}
+  .diagramLink{right:0}
+}
+@media(max-width:660px){
+  .modes:has([aria-controls=architecture]){display:grid;grid-template-columns:auto auto 1fr auto;column-gap:12px;row-gap:4px}
+  .modes:has([aria-controls=architecture]) button{font-size:13px;line-height:1.25}
+  .modes:has([aria-controls=map]) #reset{grid-column:1/-1}
+  .blueprint{padding:15px}
+  .diagram{grid-template-columns:repeat(2,minmax(0,1fr));--space:22px}
+  .diagram li:nth-child(n){grid-row:auto;grid-column:auto;--angle:0deg;--x:calc(100% + var(--space)/2);--y:50%}
+  .diagram li:nth-child(3){grid-row:2;grid-column:2;--angle:180deg;--x:calc(var(--space)/-2)}
+  .diagram li:nth-child(even){--x:50%;--y:calc(100% + var(--space)/2);--angle:90deg}
+  .diagram button{padding:10px}
+  .diagram button span{font-size:10px;gap:5px}
+  .diagram strong{font-size:14px;margin-top:6px}
+  .diagram svg{width:16px;height:16px}
+  #flowDetail{padding:17px;min-height:190px}
+  #flowDetail h3{font-size:20px}
+  #flowDetail p{font-size:15px}
+}
+@media(max-width:390px){
+  .modes:has([aria-controls=architecture]){gap:6px}
+  .modes:has([aria-controls=architecture]) button{font-size:12px}
+  .blueprint{padding:11px}
+  .diagram button{padding:9px 6px}
+  .diagram svg{display:none}
+  .flowIntro{font-size:13px;margin-bottom:12px}
+}
+.live{display:inline-flex;align-items:center;vertical-align:middle;gap:5px;letter-spacing:.06em;margin-left:4px;padding:2px 7px;border-radius:5px;color:#0b604b;background:#dff8ee;font-size:10px}
+.live::before{content:"";width:6px;height:6px;background:#137d62;border-radius:50%}
+.description b,.summary b{color:var(--ink);font-weight:600}
+@media(max-width:660px){
+  .modes:has([aria-controls=architecture]){display:flex;justify-content:space-between;column-gap:5px}
+  .modes:has([aria-controls=architecture]) #reset{margin-left:0}
+  .modes:has([aria-controls=map]) #reset{margin-left:auto}
+}

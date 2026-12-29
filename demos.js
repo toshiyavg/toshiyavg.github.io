@@ -106,7 +106,7 @@ demos.widget={
     }
     function estimate(){
       const n=readRange('batch');
-      one('#estimate').innerHTML=report(`<strong>${n/4} ${n===4?'hour':'hours'} saved at target</strong><br>${n/2} hrs → ${n/4} hrs for the batch. The pilot aimed to cut time per widget by 50%, from 30 minutes to 15.`);
+      one('#estimate').innerHTML=report(`<strong>${n/4} ${n===4?'hour':'hours'} saved in this example</strong><br>${n/2} hrs → ${n/4} hrs for the batch. Based on a drop from 30 to 15 minutes per widget (50%).`);
     }
     one('#metric').onchange=chart;
     one('#batch').oninput=estimate;

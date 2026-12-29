@@ -1,10 +1,10 @@
 const projects = [
   {
-    id:'widget', category:'AI', label:'AI & automation', title:'AI Widget Builder',
-    summary:'Three ways to build a batch of dashboard widgets, with a pilot goal of halving creation time.',
+    id:'widget', live:true, category:'AI', label:'AI & automation', title:'AI Widget Builder',
+    summary:'<b>500 hours saved.</b> The builder cut creation time in half, from 30 to 15 minutes per widget.',
     problem:'Many reporting requests call for several variations of the same widget. Starting each one from scratch meant repeating the same setup.',
-    work:'I designed a batch workflow with three starting points. An analyst could enter the details manually, edit an AI draft or use requirements from an existing HaloPSA project.',
-    takeaway:'The pilot aimed to reduce creation time from 30 minutes to 15 minutes per widget. The calculator shows what reaching that target would mean for a batch.',
+    work:'I designed the builder so analysts can start a batch three ways. They can enter details themselves, edit an AI draft or pull requirements from a HaloPSA project.',
+    takeaway:'We met the pilot goal. Each widget took 15 minutes instead of 30, a 50% reduction that saved 500 hours. The calculator uses that 15-minute difference to estimate savings for a sample batch.',
   },
   {
     id:'margin', category:'BI', label:'Business intelligence', title:'Service agreement profitability',
@@ -14,10 +14,10 @@ const projects = [
     takeaway:'When two totals disagree, I compare the source records, API response and SQL output before looking at how the dashboard displays the result.',
   },
   {
-    id:'scope',category:'AI',label:'AI & automation',title:'From a request to a project scope',
+    id:'scope', live:true,category:'AI',label:'AI & automation',title:'From a request to a project scope',
     summary:'A draft that helps an analyst decide what to reuse, what to build and what to ask the client.',
     problem:'A request like “show me how quickly we respond” leaves important details open. Which tickets count? Do weekends count? What qualifies as a first response?',
-    work:'I designed a workflow that checks feasibility, suggests existing dashboards or widgets and drafts a scope. The AI has read-only access to client systems. An analyst reviews the draft and checks the acceptance criteria with the client.',
+    work:'I designed a scoping agent with read-only access to client systems. It checks feasibility, looks for dashboards or widgets we can reuse and drafts the scope. An analyst reviews the draft and checks the acceptance criteria with the client.',
     takeaway:'I also proposed ranking incoming tickets by age, client priority and risk of cancellation. That decision is separate from defining the scope.',
   },
   {
@@ -28,17 +28,17 @@ const projects = [
     takeaway:'I also created a four-week onboarding program with a 17-item checklist and handover guide, and wrote 90-day development plans for forward-deployed engineers around five core skills.',
   },
   {
-    id:'tickets',category:'AI',label:'AI & automation',title:'Ticket workflows in HaloPSA',
+    id:'tickets', live:true,category:'AI',label:'AI & automation',title:'Ticket workflows in HaloPSA',
     summary:'Tracking AI delivery alongside service requests while keeping each queue easy to read.',
     problem:'Service tickets and AI projects move through different stages. We needed both in one system without losing sight of which projects needed attention.',
     work:'I designed an agent for routine ticket handling, configured its HaloPSA account, API application and routing rule, and mapped AI projects to a dedicated ticket type. I rebuilt our dashboard on live HaloPSA data and defined five project health statuses.',
     takeaway:'I investigated escalations and cancellations to check whether delays or automatic ticket closures had contributed. I also documented which client dataset changes need written approval.',
   },
   {
-    id:'migration',category:'BI',label:'Business intelligence',title:'BrightGauge Migration App',
+    id:'migration', live:true,category:'BI',label:'Business intelligence',title:'BrightGauge Migration App',
     summary:'Helping clients prepare their dashboards for a self-service move to MSPbots.',
     problem:'Two dashboards can look alike and still use different filters, connections and calculations. Preparing a migration means understanding those details first.',
-    work:'I identified the permissions and dashboard settings clients would need for self-service migration. I tracked completed migrations and turnaround times so we could plan how much work the team could take on.',
+    work:'I led work on the self-service migration from BrightGauge to MSPbots and identified the permissions and dashboard settings clients need. I tracked completed migrations and turnaround times so we could plan how much work the team could take on.',
     takeaway:'The checks in the demo illustrate how I would verify a migration using a known reporting period. They use no client credentials or production systems.',
   }
 ];
@@ -54,7 +54,7 @@ function render(filter){
     button.className='card';
     button.dataset.project=p.id;
     button.setAttribute('aria-haspopup','dialog');
-    button.innerHTML='<img width="560" height="292" alt="" src="assets/'+p.id+'.svg"><small>'+p.label+'</small><strong>'+p.title+'<span aria-hidden="true">↗</span></strong><span class="summary">'+p.summary+'</span>';
+    button.innerHTML='<img width="560" height="292" alt="" src="assets/'+p.id+'.svg"><small>'+p.label+(p.live?' <span class="live">Live</span>':'')+'</small><strong>'+p.title+'<span aria-hidden="true">↗</span></strong><span class="summary">'+p.summary+'</span>';
     button.insertAdjacentHTML('beforeend','<span class="tryLink">'+demos[p.id].cta+' <span aria-hidden="true">→</span></span>');
     button.onclick=()=>openProject(p);
     cards.append(button);
@@ -72,26 +72,31 @@ document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
   render(btn.dataset.filter);
 });
 const onboarding={
-  id:'onboarding', label:'AI & automation · Pilot', title:'Microsoft 365 Onboarding Agent',
+  id:'onboarding', live:true, label:'AI & automation · ConnectWise', title:'Microsoft 365 Onboarding Agent',
   problem:'A new hire needs an account, but the ticket may be missing a job title or access details. How can a service desk collect the missing information without repeating work when the requester replies?',
-  section:'How the pilot worked',
-  work:'The agent checked the request, prepared a plan and drafted a single follow-up for missing details. A technician approved the plan and each client message. When the reply arrived, the agent resumed the original ConnectWise ticket.',
-  takeaway:'The team tested the full workflow in a dry run with simulated Microsoft 365 account changes. This example illustrates the decision points without connecting to any client system.',
+  section:'How I designed the handoff',
+  work:'I designed the agent to handle onboarding requests in Claude sessions. It asks for any missing details in a single follow-up. When the requester replies, the agent resumes the original ConnectWise ticket and prepares an account plan. A technician approves the plan and each message.',
+  takeaway:'Before going live, we tested the full workflow in a dry run with simulated Microsoft 365 account changes. The demo recreates that test. Try the extra access scenario to see how a technician can catch an unnecessary group membership.',
 };
 
 const delivery={
-  id:'delivery', label:'AI & automation · Claude', title:'Professional Services Delivery Kit',
+  id:'delivery', live:true, label:'AI & automation · Claude', title:'Professional Services Delivery Kit',
   problem:'A client asks for a report on overdue tickets. The chart looks right, but does clicking a bar bring up the same tickets the chart counted?',
-  section:'How the kit works',
-  work:'I mapped out six stages for a reporting request. Claude reads the ticket, drafts a plan, helps build the report in MSPbots, checks the results, captures five views and prepares the closing note. An analyst can also use just one stage, like investigating a number that looks wrong.',
-  takeaway:'The analyst reviews proposed changes before they go into HaloPSA or MSPbots. The kit checks what was saved, repeats QA after a fix and waits for approval before closing the task.'
+  section:'What I built with the team',
+  work:'I led development of the Delivery Kit and mapped six stages of a reporting request. In a Claude session, the agent reads the ticket, drafts a plan, helps build the report in MSPbots, checks the results, captures five views and drafts the closing note. Analysts can also run a single stage to investigate a number that looks wrong.',
+  takeaway:'The kit cut hands-on analyst time for reporting work by 80%. Analysts still approve changes in HaloPSA and MSPbots. The kit checks the saved result, reruns QA after each fix and waits for approval before closing the task.'
 };
-function openProject(p){
-  one('#caseType').textContent=p.label;
+for(const b of document.querySelectorAll('[data-architecture]')){
+  b.onclick=()=>openProject(b.dataset.architecture==='delivery'?delivery:onboarding,'architecture');
+}
+function openProject(p,initial='play'){
+  const flow=workflows[p.id];
+  one('#caseType').textContent=p.label+(p.live?' · Live project':'');
   detail.innerHTML=`
     <h2 id="caseTitle">${p.title}</h2>
     <div class="modes">
       <button aria-pressed="true" aria-controls="play">Try it</button>
+      ${flow?'<button aria-pressed="false" aria-controls="architecture">Architecture</button>':''}
       ${p===delivery?'<button aria-pressed="false" aria-controls="map">Capabilities</button>':''}
       <button aria-pressed="false" aria-controls="story">Case study</button>
       <button id="reset"><span aria-hidden="true">↺</span> Reset</button>
@@ -100,18 +105,22 @@ function openProject(p){
       <div id="lab"></div>
       <p class="disclaimer">Simulation with sample data. Everything runs in your browser.</p>
     </section>
+    ${flow?'<section hidden id="architecture" aria-label="Workflow architecture"></section>':''}
     ${p===delivery?'<section hidden id="map" aria-label="Delivery Kit capability map"></section>':''}
     <section hidden id="story"><h3>The challenge</h3><p>${p.problem}</p>
       <h3>${p.section || 'My role'}</h3><p>${p.work}</p><p>${p.takeaway}</p>
     </section>`;
   const reset=one('#reset');
+  if(flow) mountArchitecture(one('#architecture'),flow);
   if(p===delivery) mountMap(one('#map'));
-  const modes=detail.querySelectorAll('[aria-controls]');
+  const modes=detail.querySelectorAll('.modes [aria-controls]');
   for(const button of modes) button.onclick=()=>{
     const target=button.getAttribute('aria-controls');
     for(const b of modes) b.setAttribute('aria-pressed',String(b===button));
     for(const section of detail.querySelectorAll('section')) section.hidden=section.id!==target;
     reset.hidden=target!=='play';
+    const route=target==='play'?'demo':target;
+    history.replaceState(null,'','#'+route+'/'+p.id);
     modal.scrollTop=0;
   };
   function start(){
@@ -125,18 +134,21 @@ function openProject(p){
   start();
   modal.showModal();
   modal.scrollTop=0;
-  history.replaceState(null,'','#demo/'+p.id);
+  detail.querySelector('[aria-controls="'+initial+'"]').click();
 }
 modal.onclose=()=>{
-  if(location.hash.startsWith('#demo/')) history.replaceState(null,'','#work');
+  if(/^#(demo|architecture|story|map)\//.test(location.hash)) history.replaceState(null,'','#work');
 };
 function openSharedDemo(){
-  const p=[delivery,onboarding,...projects].find(p=>location.hash==='#demo/'+p.id);
-  if(!p || modal.open)return;
+  const match=location.hash.match(/^#(demo|architecture|story|map)\/([a-z]+)$/);
+  if(!match || modal.open)return;
+  const [,route,id]=match;
+  const p=[delivery,onboarding,...projects].find(p=>p.id===id);
+  if(!p || (route==='architecture'&&!workflows[id]) || (route==='map'&&p!==delivery))return;
   const card=one('#'+p.id) || cards.querySelector('[data-project="'+p.id+'"]');
   (card || one('#work')).scrollIntoView({behavior:'instant'});
   card?.focus({preventScroll:true});
-  openProject(p);
+  openProject(p,route==='demo'?'play':route);
 }
 one('#delivery').onclick=()=>openProject(delivery);
 one('#onboarding').onclick=()=>openProject(onboarding);
